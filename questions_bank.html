@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coaching Questions Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0E0F14;
+    --surface: #16181F;
+    --surface2: #1E2029;
+    --border: #2A2D3A;
+    --accent: #6C63FF;
+    --accent2: #FF6B6B;
+    --accent3: #43D9A2;
+    --accent4: #FFB347;
+    --purple: #C084FC;
+    --cyan: #67E8F9;
+    --text: #E8E9F0;
+    --text-muted: #7B7D8E;
+    --text-dim: #4A4C5C;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --r: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.7;
+    min-height: 100vh;
+    padding: 48px 24px 80px;
+  }
+
+  .page { max-width: 900px; margin: 0 auto; }
+
+  /* HEADER */
+  .page-tag {
+    display: inline-block;
+    font-family: var(--font-head);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(108,99,255,0.12);
+    border: 1px solid rgba(108,99,255,0.3);
+    padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: var(--font-head);
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800; line-height: 1.1;
+    color: var(--text); margin-bottom: 10px;
+  }
+
+  .page-sub {
+    font-size: 17px; color: var(--text-muted);
+    font-weight: 300; margin-bottom: 12px;
+  }
+
+  /* QUALITY TEST CARD */
+  .quality-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 20px 24px;
+    margin-bottom: 36px;
+  }
+  .quality-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--accent4);
+    margin-bottom: 10px;
+  }
+  .quality-card p { font-size: 16px; color: var(--text-muted); line-height: 1.7; }
+  .quality-card em { color: var(--text); font-style: italic; }
+
+  /* SECTION */
+  .q-section { margin-bottom: 44px; }
+
+  .q-section-title {
+    font-family: var(--font-head);
+    font-size: 20px; font-weight: 700;
+    color: var(--text); margin-bottom: 4px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .q-section-sub {
+    font-size: 14px; color: var(--text-muted);
+    margin-bottom: 24px; font-style: italic;
+  }
+
+  /* TYPE LABEL */
+  .q-type-label {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 12px; margin-top: 26px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .q-type-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .q-type-label.exclusion { color: var(--accent); }
+  .q-type-label.result    { color: var(--accent3); }
+  .q-type-label.root      { color: var(--accent2); }
+  .q-type-label.system    { color: var(--accent4); }
+  .q-type-label.learner   { color: var(--purple); }
+  .q-type-label.manager   { color: var(--cyan); }
+
+  /* QUESTION CARDS */
+  .q-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 640px) { .q-cards { grid-template-columns: 1fr; } }
+
+  .q-card {
+    background: var(--surface2);
+    border-radius: var(--r); padding: 18px 20px;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.15s;
+    position: relative;
+  }
+  .q-card:hover { transform: translateY(-2px); }
+
+  .q-card.exclusion { border-left: 3px solid var(--accent); }
+  .q-card.exclusion:hover { border-color: var(--accent); }
+
+  .q-card.result    { border-left: 3px solid var(--accent3); }
+  .q-card.result:hover { border-color: var(--accent3); }
+
+  .q-card.root      { border-left: 3px solid var(--accent2); }
+  .q-card.root:hover { border-color: var(--accent2); }
+
+  .q-card.system    { border-left: 3px solid var(--accent4); }
+  .q-card.system:hover { border-color: var(--accent4); }
+
+  .q-card.learner   { border-left: 3px solid var(--purple); }
+  .q-card.learner:hover { border-color: var(--purple); }
+
+  .q-card.manager   { border-left: 3px solid var(--cyan); }
+  .q-card.manager:hover { border-color: var(--cyan); }
+
+  .q-card-text {
+    font-size: 15px; color: var(--text);
+    line-height: 1.65; font-style: italic;
+    padding-left: 6px;
+  }
+  .q-card-text::before {
+    content: '"';
+    font-size: 26px; line-height: 0.6;
+    color: var(--text-dim);
+    font-family: Georgia, serif;
+    display: block; margin-bottom: 6px;
+  }
+
+  .q-why {
+    font-style: normal; font-size: 13px;
+    color: var(--text-muted); margin-top: 10px;
+    padding-left: 6px; font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 40px 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 13px; color: var(--text-dim);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="page-tag">Reference · Use during Exercise 2</div>
+  <h1>Coaching Questions Bank</h1>
+  <p class="page-sub">Good questions don't collect information — they make the stakeholder think. A great question reveals what <em>they</em> didn't know they knew.</p>
+
+  <div class="quality-card">
+    <div class="quality-label">The quality test</div>
+    <p>
+      If you ask <em>"What's the audience size?"</em> — you haven't done your research.<br>
+      If you ask <em>"We found one person on your team who never gives discounts — what do you think makes them different?"</em> — you've already done your job.
+    </p>
+  </div>
+
+  <!-- ── STAKEHOLDER ─────────────────────────────────────────────────────── -->
+  <div class="q-section">
+    <div class="q-section-title">🎯 Questions for your Stakeholder / Sponsor</div>
+    <div class="q-section-sub">Use these to test your hypotheses about root cause — not to gather basic context.</div>
+
+    <div class="q-type-label exclusion">Exclusion — find where the problem doesn't exist</div>
+    <div class="q-cards">
+      <div class="q-card exclusion">
+        <div class="q-card-text">Is there anyone on the team who already handles this well? What do you think they do differently?</div>
+        <div class="q-why">→ Reveals existing competence and real differentiators</div>
+      </div>
+      <div class="q-card exclusion">
+        <div class="q-card-text">When does this behaviour NOT happen? What's different about those situations?</div>
+        <div class="q-why">→ Context clues — environment, manager, pressure level</div>
+      </div>
+      <div class="q-card exclusion">
+        <div class="q-card-text">Has there been a time in the past when this worked well? What changed?</div>
+        <div class="q-why">→ Often uncovers a system or process shift, not a skills gap</div>
+      </div>
+      <div class="q-card exclusion">
+        <div class="q-card-text">Which part of the team or which office doesn't seem to have this problem?</div>
+        <div class="q-why">→ Surfaces localised factors worth understanding</div>
+      </div>
+    </div>
+
+    <div class="q-type-label result">Outcome — anchor on behaviour, not content</div>
+    <div class="q-cards">
+      <div class="q-card result">
+        <div class="q-card-text">If this training works perfectly — what will people actually do differently on Monday morning?</div>
+        <div class="q-why">→ Forces concrete behavioural description</div>
+      </div>
+      <div class="q-card result">
+        <div class="q-card-text">In three months, how will you know the problem is solved? What would you see?</div>
+        <div class="q-why">→ Defines success criteria before design</div>
+      </div>
+      <div class="q-card result">
+        <div class="q-card-text">What would a customer or colleague notice that's different after the training?</div>
+        <div class="q-why">→ External lens — often more honest than internal metrics</div>
+      </div>
+      <div class="q-card result">
+        <div class="q-card-text">What's the cost of not solving this — specifically?</div>
+        <div class="q-why">→ Helps prioritise and reveals true urgency</div>
+      </div>
+    </div>
+
+    <div class="q-type-label root">Root cause — go from symptom to origin</div>
+    <div class="q-cards">
+      <div class="q-card root">
+        <div class="q-card-text">How long has this been happening? What was going on when you first noticed it?</div>
+        <div class="q-why">→ Timing often reveals the real trigger</div>
+      </div>
+      <div class="q-card root">
+        <div class="q-card-text">If you had to guess — why do you think people behave this way?</div>
+        <div class="q-why">→ Stakeholders often have the answer, they just haven't said it</div>
+      </div>
+      <div class="q-card root">
+        <div class="q-card-text">Is this something people can't do, won't do, or aren't set up to do?</div>
+        <div class="q-why">→ The classic skill / will / environment diagnostic</div>
+      </div>
+      <div class="q-card root">
+        <div class="q-card-text">What have you already tried? What happened?</div>
+        <div class="q-why">→ Avoids repeating failures and reveals organisational constraints</div>
+      </div>
+      <div class="q-card root">
+        <div class="q-card-text">What does success look like for you — and for the people going through this training?</div>
+        <div class="q-why">→ Surfaces misaligned motivations early</div>
+      </div>
+    </div>
+
+    <div class="q-type-label system">System — is training even the answer?</div>
+    <div class="q-cards">
+      <div class="q-card system">
+        <div class="q-card-text">If the behaviour changed tomorrow — are there systems, policies, or incentives that would push it back?</div>
+        <div class="q-why">→ The hardest question. If yes, training won't stick.</div>
+      </div>
+      <div class="q-card system">
+        <div class="q-card-text">Are people measured or rewarded in ways that might actually encourage the behaviour you want to change?</div>
+        <div class="q-why">→ KPIs are often the real root cause</div>
+      </div>
+      <div class="q-card system">
+        <div class="q-card-text">Do people have the tools, time, and information they'd need to perform differently?</div>
+        <div class="q-why">→ Environmental gaps can't be trained away</div>
+      </div>
+      <div class="q-card system">
+        <div class="q-card-text">What does your manager think about this problem? Have you spoken about it?</div>
+        <div class="q-why">→ Checks if leadership is aligned — crucial for culture issues</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── LEARNERS ────────────────────────────────────────────────────────── -->
+  <div class="q-section">
+    <div class="q-section-title" style="color:var(--purple)">🎓 Questions for Learners</div>
+    <div class="q-section-sub">Ask these before designing — not during onboarding. This is research, not UX testing.</div>
+
+    <div class="q-type-label learner">Understanding their reality</div>
+    <div class="q-cards">
+      <div class="q-card learner">
+        <div class="q-card-text">Walk me through the last time you had to deal with [the situation in the request]. What happened?</div>
+        <div class="q-why">→ Real stories beat survey answers every time</div>
+      </div>
+      <div class="q-card learner">
+        <div class="q-card-text">What makes this situation hard for you, specifically?</div>
+        <div class="q-why">→ Different people struggle for different reasons</div>
+      </div>
+      <div class="q-card learner">
+        <div class="q-card-text">What do you already know or do that helps in these moments?</div>
+        <div class="q-why">→ Reveals existing competence to build on</div>
+      </div>
+      <div class="q-card learner">
+        <div class="q-card-text">What would make you feel confident handling this on your own?</div>
+        <div class="q-why">→ Often reveals the real gap — it's not always knowledge</div>
+      </div>
+    </div>
+
+    <div class="q-type-label learner" style="color:#A855F7">Understanding their context</div>
+    <div class="q-cards">
+      <div class="q-card learner">
+        <div class="q-card-text">What's the unwritten rule here — what do most people actually do when this comes up?</div>
+        <div class="q-why">→ The informal norm is often the real barrier</div>
+      </div>
+      <div class="q-card learner">
+        <div class="q-card-text">What stops you from doing what you know is the right thing in that moment?</div>
+        <div class="q-why">→ Surfaces emotional, relational or organisational blockers</div>
+      </div>
+      <div class="q-card learner">
+        <div class="q-card-text">What's worked for you in similar situations — even partially?</div>
+        <div class="q-why">→ Seeds for positive case studies in the training</div>
+      </div>
+      <div class="q-card learner">
+        <div class="q-card-text">If you could change one thing about how this is handled in the company, what would it be?</div>
+        <div class="q-why">→ Often reveals systemic issues the stakeholder missed</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── MANAGERS ────────────────────────────────────────────────────────── -->
+  <div class="q-section">
+    <div class="q-section-title" style="color:var(--cyan)">📊 Questions for Managers of the Audience</div>
+    <div class="q-section-sub">The people one level above the learners. They see the behaviour from the outside.</div>
+
+    <div class="q-type-label manager">Getting the outside view</div>
+    <div class="q-cards">
+      <div class="q-card manager">
+        <div class="q-card-text">Give me a specific recent example of this behaviour — what exactly happened?</div>
+        <div class="q-why">→ Specifics prevent over-generalisation</div>
+      </div>
+      <div class="q-card manager">
+        <div class="q-card-text">Out of your team of [N], how many people does this actually apply to?</div>
+        <div class="q-why">→ Often the "everyone" problem is 2–3 people</div>
+      </div>
+      <div class="q-card manager">
+        <div class="q-card-text">How do you typically respond when you see this happening?</div>
+        <div class="q-why">→ Manager reaction is part of the system — it may reinforce the behaviour</div>
+      </div>
+      <div class="q-card manager">
+        <div class="q-card-text">What would you need to do differently after the training for it to actually stick?</div>
+        <div class="q-why">→ Managers must change too. This surfaces their responsibility.</div>
+      </div>
+      <div class="q-card manager">
+        <div class="q-card-text">If nothing changes six months from now — what's the consequence?</div>
+        <div class="q-why">→ Tests real business urgency vs. nice-to-have</div>
+      </div>
+      <div class="q-card manager">
+        <div class="q-card-text">Who on your team would you most want in this training — and who would resist it most?</div>
+        <div class="q-why">→ Reveals dynamics, possible champions and blockers</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Learning Hub · T&amp;D</div>
+</div>
+</body>
+</html>
